@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MecaNet Mobile</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #10131a;
+    color: white;
+}
+
+.header {
+    background: #1b202b;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #303746;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.container {
+    width: 95%;
+    max-width: 950px;
+    margin: 25px auto;
+}
+
+/* MENU */
+
+#menu h2 {
+    text-align: center;
+}
+
+.lessons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.lesson {
+    background: #242a36;
+    color: white;
+    border: 0;
+    border-radius: 14px;
+    padding: 22px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.lesson:hover {
+    background: #303847;
+}
+
+.lesson small {
+    display: block;
+    margin-top: 8px;
+    color: #aeb7c7;
+}
+
+/* JUEGO */
+
+#game {
+    display: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.stat {
+    background: #1d232e;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+}
+
+.stat span {
+    display: block;
+    color: #aeb7c7;
+    font-size: 14px;
+}
+
+.stat strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 25px;
+}
+
+/* TEXTO */
+
+.exercise {
+    background: #1b2029;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+#texto {
+    font-size: 23px;
+    line-height: 1.8;
+    word-break: break-word;
+}
+
+.correct {
+    color: #4ade80;
+}
+
+.incorrect {
+    color: #ff6666;
+    text-decoration: underline;
+}
+
+.current {
+    background: #3b82f6;
+    border-radius: 4px;
+}
+
+/* ENTRADA */
+
+textarea {
+    width: 100%;
+    height: 130px;
+    margin-top: 20px;
+    padding: 15px;
+    resize: none;
+    background: #0d1117;
+    color: white;
+    border: 2px solid #3a4352;
+    border-radius: 12px;
+    outline: none;
+    font-size: 19px;
+}
+
+textarea:focus {
+    border-color: #3b82f6;
+}
+
+/* TECLADO */
+
+.keyboard {
+    margin-top: 20px;
+    background: #151a22;
+    padding: 15px;
+    border-radius: 14px;
+    overflow-x: auto;
+}
+
+.keyrow {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.key {
+    min-width: 35px;
+    height: 42px;
+    background: #303744;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.space {
+    width: 220px;
+}
+
+.activeKey {
+    background: #3b82f6;
+    transform: scale(1.05);
+}
+
+/* BOTONES */
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.exit {
+    background: #343b48;
+    color: white;
+}
+
+/* RESULTADO */
+
+#resultado {
+    display: none;
+    text-align: center;
+    background: #1b2029;
+    border-radius: 15px;
+    padding: 30px;
+}
+
+#resultado h2 {
+    font-size: 30px;
+}
+
+.result {
+    font-size: 21px;
+    margin: 15px;
+}
+
+.result strong {
+    font-size: 28px;
+}
+
+.restart {
+    background: #3b82f6;
+    color: white;
+    margin-top: 15px;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    .lessons {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #texto {
+        font-size: 19px;
+    }
+
+    textarea {
+        font-size: 17px;
+    }
+
+    .key {
+        min-width: 29px;
+        height: 38px;
+        font-size: 12px;
+    }
+
+    .space {
+        width: 150px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>⌨️ MecaNet Mobile</h1>
+</div>
+
+<div class="container">
+
+<!-- ================= MENU ================= -->
+
+<div id="menu">
+
+    <h2>Curso de mecanografía</h2>
+
+    <div class="lessons">
+
+        <button class="lesson" onclick="startLesson(1)">
+            Lección 1
+            <small>Fila central: ASDF JKLÑ</small>
+        </button>
+
+        <button class="lesson" onclick="startLesson(2)">
+            Lección 2
+            <small>Fila superior</small>
+        </button>
+
+        <button class="lesson" onclick="startLesson(3)">
+            Lección 3
+            <small>Fila inferior</small>
+        </button>
+
+        <button class="lesson" onclick="startLesson(4)">
+            Lección 4
+            <small>Palabras fáciles</small>
+        </button>
+
+        <button class="lesson" onclick="startLesson(5)">
+            Lección 5
+            <small>Frases</small>
+        </button>
+
+        <button class="lesson" onclick="startLesson(6)">
+            Lección 6
+            <small>Prueba de velocidad</small>
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= JUEGO ================= -->
+
+<div id="game">
+
+    <div class="stats">
+
+        <div class="stat">
+            <span>Tiempo</span>
+            <strong id="time">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>PPM</span>
+            <strong id="ppm">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Precisión</span>
+            <strong id="accuracy">100%</strong>
+        </div>
+
+        <div class="stat">
+            <span>Errores</span>
+            <strong id="errors">0</strong>
+        </div>
+
+    </div>
+
+    <div class="exercise">
+
+        <div id="texto"></div>
+
+        <textarea
+            id="input"
+            placeholder="Escribe aquí el texto..."
+            oninput="checkTyping()">
+        </textarea>
+
+    </div>
+
+    <!-- TECLADO -->
+
+    <div class="keyboard">
+
+        <div class="keyrow">
+            <div class="key">Q</div>
+            <div class="key">W</div>
+            <div class="key">E</div>
+            <div class="key">R</div>
+            <div class="key">T</div>
+            <div class="key">Y</div>
+            <div class="key">U</div>
+            <div class="key">I</div>
+            <div class="key">O</div>
+            <div class="key">P</div>
+        </div>
+
+        <div class="keyrow">
+            <div class="key">A</div>
+            <div class="key">S</div>
+            <div class="key">D</div>
+            <div class="key">F</div>
+            <div class="key">G</div>
+            <div class="key">H</div>
+            <div class="key">J</div>
+            <div class="key">K</div>
+            <div class="key">L</div>
+            <div class="key">Ñ</div>
+        </div>
+
+        <div class="keyrow">
+            <div class="key">Z</div>
+            <div class="key">X</div>
+            <div class="key">C</div>
+            <div class="key">V</div>
+            <div class="key">B</div>
+            <div class="key">N</div>
+            <div class="key">M</div>
+        </div>
+
+        <div class="keyrow">
+            <div class="key space">ESPACIO</div>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <button class="btn exit" onclick="backMenu()">
+            ← Salir
+        </button>
+    </div>
+
+</div>
+
+<!-- ================= RESULTADO ================= -->
+
+<div id="resultado">
+
+    <h2>🎉 ¡Lección terminada!</h2>
+
+    <div class="result">
+        Velocidad
+        <br>
+        <strong id="finalPPM">0 PPM</strong>
+    </div>
+
+    <div class="result">
+        Precisión
+        <br>
+        <strong id="finalAccuracy">100%</strong>
+    </div>
+
+    <div class="result">
+        Errores
+        <br>
+        <strong id="finalErrors">0</strong>
+    </div>
+
+    <button
+        class="btn restart"
+        onclick="backMenu()">
+        Volver al menú
+    </button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ================= LECCIONES ================= */
+
+const lessons = {
+
+1:
+"asdf jklñ asdf jklñ asdf jklñ fjdk slak fjdk slak",
+
+2:
+"qwer uiop qwer uiop qwer uiop que qui por wer",
+
+3:
+"zxcv nm zxcv nm zxcv nm zx cv nm zx cv",
+
+4:
+"casa perro gato teclado escuela computadora celular pantalla",
+
+5:
+"El teclado permite escribir palabras de forma rápida y precisa.",
+
+6:
+"Aprender mecanografía requiere práctica velocidad precisión y constancia."
+};
+
+/* ================= VARIABLES ================= */
+
+let currentText = "";
+let startTime = null;
+let timer = null;
+let errors = 0;
+let lessonNumber = 0;
+
+/* ================= INICIAR ================= */
+
+function startLesson(number) {
+
+    lessonNumber = number;
+
+    currentText = lessons[number];
+
+    document.getElementById("menu").style.display = "none";
+
+    document.getElementById("resultado").style.display = "none";
+
+    document.getElementById("game").style.display = "block";
+
+    document.getElementById("input").value = "";
+
+    errors = 0;
+
+    startTime = null;
+
+    clearInterval(timer);
+
+    document.getElementById("time").textContent = "0";
+    document.getElementById("ppm").textContent = "0";
+    document.getElementById("accuracy").textContent = "100%";
+    document.getElementById("errors").textContent = "0";
+
+    showText();
+
+    document.getElementById("input").focus();
+}
+
+/* ================= MOSTRAR TEXTO ================= */
+
+function showText() {
+
+    const textElement =
+        document.getElementById("texto");
+
+    textElement.innerHTML = "";
+
+    for (let i = 0; i < currentText.length; i++) {
+
+        const span =
+            document.createElement("span");
+
+        span.textContent = currentText[i];
+
+        if (i === 0) {
+            span.classList.add("current");
+        }
+
+        textElement.appendChild(span);
+    }
+}
+
+/* ================= COMPROBAR ================= */
+
+function checkTyping() {
+
+    const input =
+        document.getElementById("input").value;
+
+    if (!startTime && input.length > 0) {
+
+        startTime = Date.now();
+
+        timer = setInterval(updateStats, 1000);
+    }
+
+    errors = 0;
+
+    for (let i = 0; i < input.length; i++) {
+
+        if (input[i] !== currentText[i]) {
+            errors++;
+        }
+    }
+
+    updateText(input);
+
+    updateStats();
+
+    if (input.length >= currentText.length) {
+
+        finishLesson();
+    }
+}
+
+/* ================= COLORES ================= */
+
+function updateText(input) {
+
+    const letters =
+        document.getElementById("texto").children;
+
+    for (let i = 0; i < letters.length; i++) {
+
+        letters[i].className = "";
+
+        if (i < input.length) {
+
+            if (input[i] === currentText[i]) {
+
+                letters[i].classList.add("correct");
+
+            } else {
+
+                letters[i].classList.add("incorrect");
+            }
+
+        } else if (i === input.length) {
+
+            letters[i].classList.add("current");
+        }
+    }
+
+    highlightKeyboard(input);
+}
+
+/* ================= TECLADO ================= */
+
+function highlightKeyboard(input) {
+
+    document.querySelectorAll(".key")
+        .forEach(key => key.classList.remove("activeKey"));
+
+    if (input.length >= currentText.length) {
+        return;
+    }
+
+    let next = currentText[input.length];
+
+    if (next === " ") {
+        next = "ESPACIO";
+    }
+
+    document.querySelectorAll(".key")
+        .forEach(key => {
+
+            if (key.textContent === next.toUpperCase()) {
+
+                key.classList.add("activeKey");
+            }
+
+        });
+}
+
+/* ================= ESTADÍSTICAS ================= */
+
+function updateStats() {
+
+    if (!startTime) {
+        return;
+    }
+
+    const seconds =
+        Math.floor((Date.now() - startTime) / 1000);
+
+    document.getElementById("time").textContent =
+        seconds;
+
+    const input =
+        document.getElementById("input").value;
+
+    const minutes = seconds / 60;
+
+    let ppm = 0;
+
+    if (minutes > 0) {
+
+        ppm =
+            Math.round(
+                (input.length / 5) / minutes
+            );
+    }
+
+    document.getElementById("ppm").textContent =
+        ppm;
+
+    let accuracy = 100;
+
+    if (input.length > 0) {
+
+        accuracy =
+            Math.round(
+                ((input.length - errors) /
+                input.length) * 100
+            );
+
+        if (accuracy < 0) {
+            accuracy = 0;
+        }
+    }
+
+    document.getElementById("accuracy").textContent =
+        accuracy + "%";
+
+    document.getElementById("errors").textContent =
+        errors;
+}
+
+/* ================= TERMINAR ================= */
+
+function finishLesson() {
+
+    clearInterval(timer);
+
+    updateStats();
+
+    document.getElementById("game").style.display =
+        "none";
+
+    document.getElementById("resultado").style.display =
+        "block";
+
+    document.getElementById("finalPPM").textContent =
+        document.getElementById("ppm").textContent +
+        " PPM";
+
+    document.getElementById("finalAccuracy").textContent =
+        document.getElementById("accuracy").textContent;
+
+    document.getElementById("finalErrors").textContent =
+        errors;
+}
+
+/* ================= VOLVER ================= */
+
+function backMenu() {
+
+    clearInterval(timer);
+
+    document.getElementById("game").style.display =
+        "none";
+
+    document.getElementById("resultado").style.display =
+        "none";
+
+    document.getElementById("menu").style.display =
+        "block";
+}
+
+</script>
+
+</body>
+</html>
